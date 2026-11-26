@@ -7,24 +7,24 @@ const {addToCart} = useContext(CartContext)
 
 return(
 
-<div className="bg-white shadow rounded-lg p-4">
+<div className="simple-product-card">
 
 <img
 src={product.image}
-className="h-40 w-full object-cover rounded"
+className="simple-product-image"
 />
 
-<h2 className="font-bold mt-2">
+<h2 className="simple-product-name">
 {product.name}
 </h2>
 
-<p className="text-gray-600">
+<p className="simple-product-price">
 ₦{product.price}
 </p>
 
 <button
 onClick={()=>addToCart(product)}
-className="bg-blue-700 text-white w-full mt-3 py-2 rounded"
+className="simple-product-button"
 >
 
 Add to Cart

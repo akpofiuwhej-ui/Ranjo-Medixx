@@ -1,103 +1,122 @@
-/* eslint-disable no-undef */
-
 
 import { useState, useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
-
 const Navbar = ({ setSearch }) => {
-
-  const { totalItems } = useContext(CartContext);
- 
+  const { totalItems = 0 } = useContext(CartContext);
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const handleSearch = (e) => {
+    setSearch?.(e.target.value);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
-    <div className="sticky top-0 z-50 bg-black/80 backdrop-blur-md text-white shadow-lg">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-4">
+    <header className="site-header">
+
+      <nav className="site-nav">
 
         {/* Logo */}
-        <h1 className="text-2xl font-bold text-cyan-400">
-          Ranjo Medix
-        </h1>
-
-        {/* Search */}
-        <input
-          type="text"
-          placeholder="Search chemicals..."
-          onChange={(e) => setSearch(e.target.value)}
-          className="hidden md:block w-1/3 px-4 py-2 rounded-lg bg-white/10 text-white"
-        />
-
-        {/* Menu */}
-        <div className="hidden md:flex gap-6">
-          <a href="#">Home</a>
-          <a href="#">Products</a>
-          <a href="#">Contact</a>
-        </div>
-
-        {/* Right side */}
-        <div className="flex items-center gap-4">
-
-          {/* Cart */}
-          <div className="relative">
-            🛒
-            {totalItems > 0 && (
-              <span className="absolute -top-2 -right-2 bg-cyan-500 text-xs px-2 rounded-full">
-                {totalItems}
-              </span>
-            )}
+        <a href="#" className="brand-link">
+          <div className="brand-mark">
+            R
           </div>
 
-          {/* User */}
-          <div className="relative">
-            <button onClick={() => setDropdownOpen(!dropdownOpen)}>
-              👤
-            </button>
-
-            {dropdownOpen && (
-              <div className="absolute right-0 mt-2 bg-white text-black rounded shadow w-40">
-                // eslint-disable-next-line no-undef
-                {!user ? (
-                  // eslint-disable-next-line no-undef
-                  <button onClick={login} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                    Login
-                  </button>
-                ) : (
-                  <>
-                    <p className="px-4 py-2">{user.name}</p>
-                    // eslint-disable-next-line no-undef, no-undef, no-undef
-                    <button onClick={logout} className="block w-full text-left px-4 py-2 hover:bg-gray-100">
-                      Logout
-                    </button>
-                  </>
-                )}
-              </div>
-            )}
+          <div>
+            <h1 className="brand-name">
+              RANJO <span>MEDIX</span>
+            </h1>
+            <p className="brand-caption">
+              LABORATORY LIMITED
+            </p>
           </div>
+        </a>
 
-          {/* Mobile menu */}
-          <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)}>
-            ☰
-          </button>
+        {/* Desktop Search */}
+        <div className="desktop-search">
+          <div className="search-field">
+            <input
+              type="search"
+              placeholder="Search chemicals, reagents, products..."
+              onChange={handleSearch}
+              className="desktop-search-input"
+            />
+
+            <span className="search-icon">
+              🔍
+            </span>
+          </div>
         </div>
-      </div>
 
-      {/* Mobile */}
+        {/* Desktop Navigation */}
+        <div className="desktop-links">
+          <a href="#">
+            Home
+          </a>
+
+          <a href="#products">
+            Products
+          </a>
+
+          <a href="#about">
+            About Us
+          </a>
+
+          <a href="#contact">
+            Contact
+          </a>
+        </div>
+
+        {/* Cart */}
+        <a
+          href="#cart"
+          aria-label={`Shopping cart with ${totalItems} items`}
+          className="cart-link"
+        >
+          🛒
+
+          {totalItems > 0 && (
+            <span className="cart-count">
+              {totalItems}
+            </span>
+          )}
+        </a>
+
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="mobile-menu-button"
+          aria-label="Toggle navigation menu"
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? "✕" : "☰"}
+        </button>
+      </nav>
+
+      {/* Mobile Navigation */}
       {menuOpen && (
-        <div className="md:hidden px-6 pb-4">
+        <div className="mobile-navigation">
+
           <input
-            type="text"
-            placeholder="Search..."
-            onChange={(e) => setSearch(e.target.value)}
-            className="w-full px-4 py-2 mb-3 rounded bg-white/10"
+            type="search"
+            placeholder="Search chemicals..."
+            onChange={handleSearch}
+            className="mobile-search-input"
           />
-          <a href="#" className="block mb-2">Home</a>
-          <a href="#" className="block mb-2">Products</a>
+
+          <div className="mobile-links">
+            <a href="#" onClick={closeMenu}>Home</a>
+            <a href="#products" onClick={closeMenu}>Products</a>
+            <a href="#about" onClick={closeMenu}>About Us</a>
+            <a href="#contact" onClick={closeMenu}>Contact</a>
+          </div>
         </div>
       )}
-    </div>
+    </header>
   );
 };
 

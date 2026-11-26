@@ -23,26 +23,26 @@ return(
 
 <form
 onSubmit={submit}
-className="max-w-xl mx-auto py-12"
+className="add-product-form"
 >
 
 <input
 placeholder="Product Name"
-className="border p-3 w-full"
+className="add-product-field"
 />
 
 <input
 placeholder="Price"
-className="border p-3 w-full mt-3"
+className="add-product-field"
 />
 
 <textarea
 placeholder="Description"
-className="border p-3 w-full mt-3"
+className="add-product-field"
 />
 
 <button
-className="bg-blue-700 text-white px-6 py-3 mt-4"
+className="add-product-button"
 >
 
 Add Product

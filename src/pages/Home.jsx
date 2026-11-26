@@ -2,13 +2,13 @@ export default function Home(){
 
 return(
 
-<div className="text-center py-20">
+<div className="home-page">
 
-<h1 className="text-5xl font-bold text-blue-900">
+<h1>
 Ranjo Medix Laboratory Limited
 </h1>
 
-<p className="mt-6 text-lg text-gray-600">
+<p>
 High quality laboratory reagents and chemicals
 for hospitals, laboratories and research centers.
 </p>

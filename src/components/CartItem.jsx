@@ -7,7 +7,7 @@ const {removeFromCart} = useContext(CartContext)
 
 return(
 
-<div className="flex justify-between border p-3 mt-3">
+<div className="cart-item">
 
 <div>
 
@@ -18,7 +18,7 @@ return(
 
 <button
 onClick={()=>removeFromCart(item._id)}
-className="text-red-600"
+className="cart-item-remove"
 >
 
 Remove

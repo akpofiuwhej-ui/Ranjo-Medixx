@@ -9,9 +9,9 @@ const {cart} = useContext(CartContext)
 
 return(
 
-<div className="max-w-4xl mx-auto py-12">
+<div className="cart-page">
 
-<h1 className="text-2xl font-bold">
+<h1>
 Shopping Cart
 </h1>
 
@@ -24,7 +24,7 @@ item={item}
 
 <Link to="/checkout">
 
-<button className="bg-green-600 text-white px-6 py-3 mt-6 rounded">
+<button className="checkout-button">
 
 Proceed to Checkout
 

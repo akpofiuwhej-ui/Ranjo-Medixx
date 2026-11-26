@@ -8,15 +8,15 @@ alert("Payment integration coming soon")
 
 return(
 
-<div className="max-w-xl mx-auto py-20 text-center">
+<div className="checkout-page">
 
-<h1 className="text-3xl font-bold">
+<h1>
 Checkout
 </h1>
 
 <button
 onClick={pay}
-className="bg-green-600 text-white px-8 py-3 mt-8 rounded"
+className="checkout-button checkout-pay-button"
 >
 
 Pay Now

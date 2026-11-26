@@ -4,28 +4,28 @@ export default function Dashboard(){
 
 return(
 
-<div className="max-w-6xl mx-auto py-12">
+<div className="dashboard-page">
 
-<h1 className="text-3xl font-bold">
+<h1>
 Admin Dashboard
 </h1>
 
-<div className="grid grid-cols-3 gap-6 mt-10">
+<div className="dashboard-grid">
 
 <Link
 to="/admin/add-product"
-className="bg-white shadow p-6 rounded"
+className="dashboard-card"
 >
 
 Add Product
 
 </Link>
 
-<div className="bg-white shadow p-6 rounded">
+<div className="dashboard-card">
 Orders
 </div>
 
-<div className="bg-white shadow p-6 rounded">
+<div className="dashboard-card">
 Revenue
 </div>
 
